@@ -58,7 +58,7 @@ function yvts_coursemanager_render($attributes) {
            // if ($currentLevel != "-") { $schedule = $schedule .  "</table>"; }
             $currentLevel = $courses[$i]->levelname;
 			$currentCourse = $courses[$i]->coursename;
-            $tableheading = $tableheading .  "<tr><th><a onclick=\"document.getElementById('yvts_courseRunning-$yvts_prefix$i').style.display='block';document.getElementById('yvts_courseRunning-$yvts_prefix$i-short').style.display='none'; return false; \" href=\"#\"> " . $courses[$i]->coursename . "  <span class=\"yvts_course_description\"> " . $courses[$i]->coursedesc . "</span></a></th><th>";
+            $tableheading = $tableheading .  "<tr><th><a onclick=\"document.getElementById('yvts_courseRunning-$yvts_prefix$i').style.display='block';document.getElementById('yvts_courseRunning-$yvts_prefix$i-short').style.display='none';document.getElementById('yvts_courseRunning-collapse-$yvts_prefix$i').style.display='block'; return false; \" href=\"#\"> " . $courses[$i]->coursename . "  <span class=\"yvts_course_description\"> " . $courses[$i]->coursedesc . "</span></a><span class=\"yvts_courseRunning_collapselink\" id=\"yvts_courseRunning-collapse-$yvts_prefix$i\" style=\"display: none\"><br /><a href=\"#\" onclick=\"document.getElementById('yvts_courseRunning-$yvts_prefix$i').style.display='none';document.getElementById('yvts_courseRunning-$yvts_prefix$i-short').style.display='block'; document.getElementById('yvts_courseRunning-collapse-$yvts_prefix$i').style.display='none'; return false;\">Collapse</a></span></th><th>";
             $tableheading = $tableheading .  "</th></tr>";
 
             $schedule = $schedule . $tableheading;
