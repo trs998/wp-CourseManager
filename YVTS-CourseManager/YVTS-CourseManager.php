@@ -2,7 +2,7 @@
 /*
 Plugin Name: YVTS Course Manager
 Description: Lists courses, levels and scheduled runs of those courses. Allows a student to select a course run at a specific date or select days within a range, or resits, or commissioned courses, and then allows them to submit an application form for that course. Gathers appropriate data and emails it to contact email address.
-Version: 	4.1.0
+Version: 	4.2.0
 Author: 	Tristan Scott
 */
 
@@ -631,8 +631,8 @@ function yvts_coursemanager_admin() {
 	
     echo "<tr><th scope=\"row\">" . $fielddescription . "</th><td>
     <input name=\"$fieldname\" type=\"checkbox\" id=\"$fieldname\"";
-    $applicationpage = get_option("yvts_coursemanager_suppress_description_pickdays");
-    if ($applicationpage != false) { echo " checked=\"checked\" "; };
+    $applicationpageoption = get_option("yvts_coursemanager_suppress_description_pickdays");
+    if ($applicationpageoption != false) { echo " checked=\"checked\" "; };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Suppress the display of the course description for applications for courses where you pick days. This could be useful if you're using it to describe details of the booking or length, which do not apply to offered versions of this course which do not have fixed lengths, such as re-sits.
