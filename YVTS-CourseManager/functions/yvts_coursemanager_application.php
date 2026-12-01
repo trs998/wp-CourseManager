@@ -246,14 +246,18 @@ $submittedform = false;
             $errors = "";
 			$attachments = array();
 
-            $text = "Method: " . $course->coursename . " (" . $course->coursedesc . ")\r\n<br />";
+            if ($course->choosedaywithin > 0) {
+				$text = "Method: " . $course->coursename . "\r\n<br />";
+			} else  { 
+            	$text = "Method: " . $course->coursename . " (" . $course->coursedesc . ")\r\n<br />";
+			}
             $text = $text . "Level: " . $course->levelname . " (" . $course->leveldesc . ")\r\n<br />";
-            $csvoutputtop = "\"Method\",\"Level\",\"Course Description\",\"Level Description\",\"Course_Start\",\"Course_End\",";
+            $csvoutputtop = "\"Method\",\"Level\",\"Course Description\",\"Level Description\",\"Start\",\"End\",";
             $csvoutputdata = "\"" . $course->coursename . "\",\"" . $course->levelname . "\",\"" . $course->coursedesc . "\",\"" . $course->leveldesc . "\",";
             if ($course->endtimeU > 0) {
                 $csvoutputdata = $csvoutputdata . "\"" . date("d M Y",$course->starttimeU) . "\",\"" . date("d M Y",$course->endtimeU) . "\",";
-                $text = $text . "Course Start: " . date("d M Y",$course->starttimeU) . "\r\n<br />";
-                $text = $text . "Course End: " . date("d M Y",$course->endtimeU) . "\r\n<br />";
+                $text = $text . "Start: " . date("d M Y",$course->starttimeU) . "\r\n<br />";
+                $text = $text . "End: " . date("d M Y",$course->endtimeU) . "\r\n<br />";
 				
 				if ($course->choosedaywithin > 0) {
 					//user should have submitted at least one date
@@ -270,7 +274,7 @@ $submittedform = false;
 				}
             } else {
                 $csvoutputdata = $csvoutputdata . "\"" . date("Y",$course->starttimeU) . "\",\"N/A\",";
-                $text = $text . "Course Start: " . date("Y",$course->starttimeU) . "\r\n<br />";
+                $text = $text . "Start: " . date("Y",$course->starttimeU) . "\r\n<br />";
             }
 
 					for ($i = 0; $i < count($fields); $i++) {
@@ -341,8 +345,10 @@ $submittedform = false;
 								if (isset($_POST["yvts_field_" . $fields[$i]->applicationid])) {
 									if ((is_array($_POST["yvts_field_" . $fields[$i]->applicationid])) && (count($_POST["yvts_field_" . $fields[$i]->applicationid]) > 0)) {
 										$techniquesSub = "";
+										$firsttechnique = true;
 										foreach ($_POST["yvts_field_" . $fields[$i]->applicationid] as $techn) {
-											$techniquesSub = $techniquesSub . ", "  . $techn;
+											if (! $firsttechnique) { $techniquesSub = $techniquesSub . ", "; } else { $firsttechnique = false; }
+											$techniquesSub = $techniquesSub . $techn;
 										}
 										$text = $text . stripcslashes($fields[$i]->name) . " : " . $techniquesSub . "\r\n<br />";
 										$csvoutputtop = $csvoutputtop . "\"" . $fields[$i]->name . "\",";
