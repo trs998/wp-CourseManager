@@ -455,6 +455,9 @@ function yvts_coursemanager_admin() {
     if (isset($_POST["yvts_email_from"])) { update_option("yvts_coursemanager_email_from",$_POST["yvts_email_from"]); }
     if (isset($_POST["yvts_coursemanager_thanksmessage"])) { update_option("yvts_coursemanager_thanksmessage",$_POST["yvts_coursemanager_thanksmessage"]); }
     if (isset($_POST["yvts_suppressdescriptiononnonscheduled"])) { update_option("yvts_coursemanager_suppress_description",true); } else { update_option("yvts_coursemanager_suppress_description",false); }
+    
+    if (isset($_POST["yvts_coursemanager_suppress_description_pickdays"])) { update_option("yvts_coursemanager_suppress_description_pickdays",true); } else { update_option("yvts_coursemanager_suppress_description_pickdays",false); }
+    
     if (isset($_POST["yvts_text_requestschedule"])) { update_option("yvts_text_requestschedule",$_POST["yvts_text_requestschedule"]); }
     if (isset($_POST["yvts_text_scheduled_choose"])) { update_option("yvts_text_scheduled_choose",$_POST["yvts_text_scheduled_choose"]); }
     
@@ -620,6 +623,19 @@ function yvts_coursemanager_admin() {
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Suppress the display of the course description for applications for courses without scheduled dates. This could be useful if you're using it to describe details of the booking or length, which do not apply to offered versions of this course which do not have fixed lengths, such as re-sits.
+    </p>
+    </td></tr>";
+
+    $fieldname = "yvts_coursemanager_suppress_description_pickdays";
+	$fielddescription = "Suppress course description on pick days (eg resit weeks)";
+	
+    echo "<tr><th scope=\"row\">" . $fielddescription . "</th><td>
+    <input name=\"$fieldname\" type=\"checkbox\" id=\"$fieldname\"";
+    $applicationpage = get_option("yvts_coursemanager_suppress_description_pickdays");
+    if ($applicationpage != false) { echo " checked=\"checked\" "; };
+    echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
+    <p class=\"description\" id=\"" . $fieldname . "-description\">
+    Suppress the display of the course description for applications for courses where you pick days. This could be useful if you're using it to describe details of the booking or length, which do not apply to offered versions of this course which do not have fixed lengths, such as re-sits.
     </p>
     </td></tr>";
 	

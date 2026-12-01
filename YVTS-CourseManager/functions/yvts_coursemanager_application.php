@@ -31,13 +31,27 @@ function yvts_coursemanager_application($attributes) {
     
         $fields = yvts_application::getApplicationFields($course->applicationformid);
 			
-        $output = $output . "<div class=\"yvts_course_application_header\">Application form for " . $course->coursename . " " . $course->levelname;
+        $output = $output . "<div class=\"yvts_course_application_header\">Application form for " . $course->coursename . " " . $course->levelname . "<br />";
 		
-        if (((get_option("yvts_coursemanager_suppress_description") == true) && ($course->endtimeU > 0)) || (get_option("yvts_coursemanager_suppress_description") == false)) {
-            $output = $output . "<span class=\"yvts_course_description\"> " . $course->coursedesc;
-			if (strlen($course->note) > 0) { $output = $output . " - " . $course->note; }
-			$output = $output . "</span>";
-        }
+		//only show description iff
+			//suppress on unscheduled is false, or not an unscheduled course
+			//AND
+			//suppress on pickdays is false, or not a pick days course
+        if (
+			((get_option("yvts_coursemanager_suppress_description") == false) || ($course->endtimeU <= 0))
+			&&
+			((get_option("yvts_coursemanager_suppress_description_pickdays") != true) || ($course->choosedaywithin <= 0))
+			 )
+			 {
+            	$output = $output . "<span class=\"yvts_course_description\"> " . $course->coursedesc;
+				if (strlen($course->note) > 0) { $output = $output . " - " . $course->note; }
+				$output = $output . "</span>";
+        	} else {
+				if (strlen($course->note) > 0) {
+           		$output = $output . "<span class=\"yvts_course_description yvts_course_noteonly\"> ";
+				 $output = $output . $course->note;
+				$output = $output . "</span>"; }
+			}
 
         if ($course->endtimeU > 0) {
 			if ($course->choosedaywithin > 0) {
