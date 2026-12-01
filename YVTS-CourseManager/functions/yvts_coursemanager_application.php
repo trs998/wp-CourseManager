@@ -599,7 +599,8 @@ if ($submittedform == false) {
 
                 } elseif ($fields[$i]->type == "dropdown") { //dropdown list
 					//dropdown values
-					$values = explode("|",$fields[$i]->hint);
+					$hintarr = explode("||",$fields[$i]->hint);
+					$values = explode("|",$hintarr[0]);
                     $output = $output . "<select id=\"yvts_field_" . $fields[$i]->applicationid . "\" name=\"yvts_field_" . $fields[$i]->applicationid . "\" ";
 					if ($fields[$i]->minlength > 0) { //set hint colours
 					if ((isset($_POST["yvts_field_" . $fields[$i]->applicationid . ""])) && (strlen($_POST["yvts_field_" . $fields[$i]->applicationid . ""]) >= $fields[$i]->minlength)) { $output = $output . " style=\"background-color: #d1ffd2\" "; } else { $output = $output . " style=\"background-color: pink\" "; }
@@ -613,6 +614,7 @@ if ($submittedform == false) {
 						$output = $output . ">" . $value . "</option>\r\n";
 					}
 					$output = $output . "</select>\r\n";
+					if (count($hintarr)>1) { $output = $output . "<div class=\"yvts_field_textbox\">" . stripcslashes($hintarr[1]) . "</div>"; }
                 } elseif ($fields[$i]->type == "leveldropdown") { //dropdown list
 					//dropdown values are derived from "leveldropdown" entry for this level ID.
 					//collect them

@@ -158,6 +158,10 @@ function yvts_coursemanager_admin_applications() {
     }
     if (isset($displayForm)) { echo " on form " . $applicationForm->name; }
     echo "</h2>";
+
+    echo "<p><b>Help</b><br />";
+    echo "Dropdown - put the values in the note box, then the note if present. Seperate values with | and final note text with || eg \"Yes|No||Please answer this question\"<br />";
+    echo "</p>";
     
 	if ((isset($yvts_edited_errors)) && ($yvts_edited_errors != "")) {
 		echo "<div style=\"color: red\">$yvts_edited_errors</div>";
