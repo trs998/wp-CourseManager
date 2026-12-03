@@ -269,8 +269,7 @@ $submittedform = false;
 					}
 					$text .= "User Requested Dates: " . $userDatesString . "\r\n<br />";
 					$csvoutputtop .= ",\"User Requested Dates\"";
-					$csvoutputdata .= ",\"" . $csvoutputdata . "\"";
-					//FIXME
+					$csvoutputdata .= ",\"" . $userDatesString . "\"";
 				}
             } else {
                 $csvoutputdata = $csvoutputdata . "\"" . date("Y",$course->starttimeU) . "\",\"N/A\",";
@@ -592,7 +591,7 @@ if ($submittedform == false) {
                 }
                 if ($fields[$i]->type == "textbox") {
                     $output = $output . "<input type=\"text\" id=\"yvts_field_" . $fields[$i]->applicationid . "\" name=\"yvts_field_" . $fields[$i]->applicationid . "\" value=\"";
-						  if (isset($_POST["yvts_field_" . $fields[$i]->applicationid . ""])) { $output = $output . $_POST["yvts_field_" . $fields[$i]->applicationid . ""]; }
+						  if (isset($_POST["yvts_field_" . $fields[$i]->applicationid . ""])) { $output = $output . esc_textarea($_POST["yvts_field_" . $fields[$i]->applicationid . ""]); }
 						  $output = $output . "\"";
 						  
                 if ($fields[$i]->minlength > 0) { //set hint colours
@@ -724,12 +723,13 @@ if ($submittedform == false) {
 					$output = $output . "<input type=\"hidden\" id=\"yvts_field_" . $fields[$i]->applicationid . "\" name=\"yvts_field_" . $fields[$i]->applicationid . "\" value=\"No technique options are set for this level.\" />(No Selection Required)";
 					}
                 } elseif ($fields[$i]->type == "textarea") {
-                    $output = $output . "<div class=\"yvts_field_textarea\">"  . stripcslashes($fields[$i]->hint) . "</div> <textarea id=\"yvts_field_" . $fields[$i]->applicationid . "\" name=\"yvts_field_" . $fields[$i]->applicationid . "\" ";
+                    $output = $output . "<div class=\"yvts_field_textarea\">"  . stripcslashes($fields[$i]->hint) . "</div>";
+					$output = $output . "<textarea id=\"yvts_field_" . $fields[$i]->applicationid . "\" name=\"yvts_field_" . $fields[$i]->applicationid . "\" ";
                     if ($fields[$i]->minlength > 0) { //set hint colours
                         if (strlen($_POST["yvts_field_" . $fields[$i]->applicationid . ""]) >= $fields[$i]->minlength) { $output = $output . " style=\"background-color: #d1ffd2\" "; } else { $output = $output . " style=\"background-color: pink\" "; }
                     }
                     $output = $output . " oninput=\"yvts_validate_box('yvts_field_" . $fields[$i]->applicationid . "'," . $fields[$i]->minlength . ");\">\n";
-						  if (isset($_POST["yvts_field_" . $fields[$i]->applicationid . ""])) { $output = $output . $_POST["yvts_field_" . $fields[$i]->applicationid . ""]; }
+						  if (isset($_POST["yvts_field_" . $fields[$i]->applicationid . ""])) { $output = $output . esc_textarea($_POST["yvts_field_" . $fields[$i]->applicationid . ""]); }
 							$output = $output . "</textarea>\n";
 
                 } elseif ($fields[$i]->type == "checkbox") {

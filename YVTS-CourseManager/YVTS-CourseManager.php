@@ -2,7 +2,7 @@
 /*
 Plugin Name: YVTS Course Manager
 Description: Lists courses, levels and scheduled runs of those courses. Allows a student to select a course run at a specific date or select days within a range, or resits, or commissioned courses, and then allows them to submit an application form for that course. Gathers appropriate data and emails it to contact email address.
-Version: 	4.2.0
+Version: 	4.5.0
 Author: 	Tristan Scott
 */
 
@@ -431,7 +431,7 @@ function yvts_coursemanger_admin_make_textbox($fieldname, $fielddescription, $fi
     $box = "<tr><th scope=\"row\">" . $fielddescription . "</th><td>
     <input name=\"" . $fieldname . "\" type=\"url\" id=\"" . $fieldname . "\" value=\"";
     $currentValue = get_option($fieldname);
-    if ($currentValue != false) { $box = $box . $currentValue; };
+    if ($currentValue != false) { $box = $box . esc_textarea($currentValue); };
     $box = $box . "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">" . $fieldlongdescription . "</p>
     </td></tr>";
@@ -474,7 +474,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_application_page");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     The URL of the course application page - which contains the application shortcode [yvts_application]
@@ -487,7 +487,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_schedule_page");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     The URL of the course schedule page - where users are linked to if arriving at the application page with no course requested.
@@ -500,7 +500,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_email");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Email address submitted course applications should go to.
@@ -513,7 +513,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_email_subject");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Email subject line for submitted course applications.
@@ -526,7 +526,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_email_from");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Email address submitted course applications come from.
@@ -552,7 +552,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_captcha_public");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Public key for the Google ReCaptcha - you can obtain a key here <a href=\"https://www.google.com/recaptcha/\">Recaptcha</a> - if you then add a form field under \"applications\" of type \"captcha\" and these boxes are filled in, a recaptcha will be added to the application form at that location.
@@ -565,7 +565,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_coursemanager_captcha_private");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     Private key for the Google ReCaptcha.
@@ -601,7 +601,7 @@ function yvts_coursemanager_admin() {
     </th><td>
     <input name=\"$fieldname\" type=\"url\" id=\"$fieldname\" value=\"";
     $applicationpage = get_option("yvts_text_unscheduled");
-    if ($applicationpage != false) { echo "$applicationpage"; };
+    if ($applicationpage != false) { echo esc_textarea($applicationpage); };
     echo "\" aria-described-by=\"" . $fieldname . "-description\" class=\"regular-text code\" />
     <p class=\"description\" id=\"" . $fieldname . "-description\">
     This is the link to apply for an unscheduled course. It defaults to \"Apply for this course\".
